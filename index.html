@@ -50,15 +50,28 @@
   <dialog id="love-dialog" aria-label="Una dedicatoria para ti">
     <div class="dialog-inner">
       <button id="close-dialog" class="close-button" type="button" aria-label="Cerrar">×</button>
-      <div id="countdown" class="countdown" aria-live="polite">
-        <div class="count-heart" aria-hidden="true">♥</div>
-        <p>Preparando algo bonito…</p><strong id="count-number">3</strong>
+      <div id="countdown" class="countdown">
+        <div id="heart-progress" class="heart-progress" role="progressbar" aria-label="Preparando la dedicatoria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <svg viewBox="0 0 120 112" aria-hidden="true">
+            <defs>
+              <clipPath id="heart-level"><rect id="heart-clip" x="0" y="112" width="120" height="0" /></clipPath>
+              <linearGradient id="heart-color" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d97887"/><stop offset="1" stop-color="#a44158"/></linearGradient>
+            </defs>
+            <path class="heart-base" d="M60 103 15 61C-12 34 12 4 35 9 46 11 54 19 60 28 66 19 74 11 85 9 108 4 132 34 105 61Z"/>
+            <path class="heart-fill" clip-path="url(#heart-level)" d="M60 103 15 61C-12 34 12 4 35 9 46 11 54 19 60 28 66 19 74 11 85 9 108 4 132 34 105 61Z"/>
+            <path class="heart-outline" d="M60 103 15 61C-12 34 12 4 35 9 46 11 54 19 60 28 66 19 74 11 85 9 108 4 132 34 105 61Z"/>
+          </svg>
+        </div>
+        <p>Preparando algo bonito…</p><strong id="count-number" aria-hidden="true">1%</strong>
       </div>
       <div id="message" class="message" hidden>
         <div class="message-ornament" aria-hidden="true">✧ ♥ ✧</div>
-        <p class="message-kicker">PARA TI</p>
-        <h2 id="dialog-title">Te quiero muchísimo.</h2>
-        <p class="message-text">Te quiero en cada sonrisa, en cada abrazo y en cada momento que compartimos. Eres mi alegría, mi calma y mi lugar favorito. Hoy y siempre, te elegiría a ti.</p>
+        <h2 id="dialog-title">Para ti, mi amor</h2>
+        <p class="scroll-hint">Desliza para descubrir más palabras <span aria-hidden="true">→</span></p>
+        <div id="love-scroll" class="love-scroll" tabindex="0" role="region" aria-label="Mensajes de amor en desplazamiento horizontal">
+          <div id="love-track" class="love-track"></div>
+        </div>
+        <button id="scroll-toggle" class="scroll-toggle" type="button" aria-label="Pausar desplazamiento">Ⅱ Pausar movimiento</button>
         <button id="again" class="love-button" type="button">Volver a la página <span aria-hidden="true">♡</span></button>
       </div>
     </div>

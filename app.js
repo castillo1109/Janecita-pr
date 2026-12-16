@@ -4,6 +4,11 @@ const countdown = document.querySelector('#countdown');
 const number = document.querySelector('#count-number');
 const message = document.querySelector('#message');
 const confetti = document.querySelector('#confetti');
+const heartProgress = document.querySelector('#heart-progress');
+const heartClip = document.querySelector('#heart-clip');
+const loveScroll = document.querySelector('#love-scroll');
+const loveTrack = document.querySelector('#love-track');
+const scrollToggle = document.querySelector('#scroll-toggle');
 const photo = document.querySelector('#couple-photo');
 const captions = [
   ['Nuestra historia', 'Juntos, sonriendo en el auto', 'center 38%'],
@@ -52,8 +57,97 @@ document.querySelector('#photo-next').addEventListener('click', () => { playing 
 play.addEventListener('click', () => { playing = !playing; updatePlay(); });
 motion.addEventListener('change', () => { if (motion.matches) { playing = false; updatePlay(); } });
 updatePlay();
-let timer;
+let progressFrame;
+let revealTimer;
 let cleanup;
+let scrollFrame;
+let scrolling = !motion.matches;
+let touching = false;
+let scrollFocused = false;
+let resumeAt = 0;
+let scrollOffset = 0;
+let lastFrame = 0;
+let groupWidth = 0;
+
+const loveNotes = [
+  'Te quiero en cada sonrisa que me regalas.',
+  'Me encanta compartir mis días contigo.',
+  'Tus abrazos son mi lugar seguro.',
+  'Me haces sonreír hasta en los días grises.',
+  'Cada recuerdo contigo es un tesoro.',
+  'Me enamora tu forma de ser.',
+  'Gracias por cada momento a tu lado.',
+  'Contigo, los pequeños detalles se vuelven enormes.',
+  'Te quiero hasta donde llegan nuestros sueños.',
+  'Tu risa es mi sonido favorito.',
+  'Me encanta caminar de tu mano.',
+  'Mi corazón se alegra cada vez que te veo.',
+  'Quiero seguir creando recuerdos contigo.',
+  'Te quiero más de lo que cabe en estas palabras.'
+];
+
+for (let copy = 0; copy < 3; copy++) {
+  const group = document.createElement('div');
+  group.className = 'love-group';
+  if (copy) group.setAttribute('aria-hidden', 'true');
+  for (const note of loveNotes) {
+    const card = document.createElement('div');
+    card.className = 'love-note';
+    const heart = document.createElement('span');
+    heart.className = 'note-heart';
+    heart.setAttribute('aria-hidden', 'true');
+    heart.textContent = '♥';
+    const text = document.createElement('p');
+    text.textContent = note;
+    card.append(heart, text);
+    group.append(card);
+  }
+  loveTrack.append(group);
+}
+
+function setScrollButton() {
+  scrollToggle.textContent = scrolling ? 'Ⅱ Pausar movimiento' : '▷ Reanudar movimiento';
+  scrollToggle.setAttribute('aria-label', scrolling ? 'Pausar desplazamiento' : 'Reanudar desplazamiento');
+}
+
+function scrollNotes(time) {
+  const elapsed = lastFrame ? Math.min(time - lastFrame, 50) : 0;
+  lastFrame = time;
+  if (scrolling && !touching && !scrollFocused && time >= resumeAt && !document.hidden) {
+    if (groupWidth) {
+      scrollOffset = (scrollOffset + elapsed * .032) % groupWidth;
+      loveScroll.scrollLeft = scrollOffset;
+    }
+  } else {
+    scrollOffset = loveScroll.scrollLeft;
+  }
+  scrollFrame = requestAnimationFrame(scrollNotes);
+}
+
+scrollToggle.addEventListener('click', () => {
+  scrolling = !scrolling;
+  scrollOffset = loveScroll.scrollLeft;
+  setScrollButton();
+});
+loveScroll.addEventListener('pointerdown', () => { touching = true; scrollFocused = false; });
+window.addEventListener('pointerup', () => { if (touching) { touching = false; resumeAt = performance.now() + 1800; } });
+window.addEventListener('pointercancel', () => { touching = false; resumeAt = performance.now() + 1800; });
+loveScroll.addEventListener('focusin', () => { scrollFocused = loveScroll.matches(':focus-visible'); });
+loveScroll.addEventListener('focusout', () => { scrollFocused = false; });
+loveScroll.addEventListener('wheel', () => { resumeAt = performance.now() + 1800; });
+window.addEventListener('resize', () => {
+  if (dialog.open && !message.hidden) groupWidth = loveTrack.firstElementChild.getBoundingClientRect().width;
+});
+motion.addEventListener('change', () => { if (motion.matches) { scrolling = false; setScrollButton(); } });
+setScrollButton();
+
+function setHeartProgress(value) {
+  const height = 112 * value / 100;
+  heartClip.setAttribute('y', String(112 - height));
+  heartClip.setAttribute('height', String(height));
+  heartProgress.setAttribute('aria-valuenow', String(value));
+  number.textContent = `${value}%`;
+}
 
 function celebrate() {
   confetti.replaceChildren();
@@ -72,29 +166,47 @@ function celebrate() {
 }
 
 trigger.addEventListener('click', () => {
-  clearInterval(timer);
+  cancelAnimationFrame(progressFrame);
+  clearTimeout(revealTimer);
   clearTimeout(cleanup);
   confetti.replaceChildren();
+  dialog.classList.remove('revealed');
   message.hidden = true;
   countdown.hidden = false;
-  let remaining = 3;
-  number.textContent = remaining;
+  setHeartProgress(1);
   dialog.showModal();
-  timer = setInterval(() => {
-    remaining--;
-    if (remaining > 0) { number.textContent = remaining; return; }
-    clearInterval(timer);
-    countdown.hidden = true;
-    message.hidden = false;
-    document.querySelector('#again').focus();
-    celebrate();
-  }, 1000);
+  let start;
+  function fillHeart(time) {
+    if (start === undefined) start = time;
+    const value = Math.min(100, Math.max(1, Math.floor((time - start) / 30)));
+    setHeartProgress(value);
+    if (value < 100) { progressFrame = requestAnimationFrame(fillHeart); return; }
+    revealTimer = setTimeout(() => {
+      countdown.hidden = true;
+      dialog.classList.add('revealed');
+      message.hidden = false;
+      groupWidth = loveTrack.firstElementChild.getBoundingClientRect().width;
+      loveScroll.scrollLeft = 0;
+      scrollOffset = 0;
+      lastFrame = 0;
+      resumeAt = 0;
+      touching = false;
+      scrollFocused = false;
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(scrollNotes);
+      document.querySelector('#again').focus();
+      if (!motion.matches) celebrate();
+    }, 250);
+  }
+  progressFrame = requestAnimationFrame(fillHeart);
 });
 
 document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
 document.querySelector('#again').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
-  clearInterval(timer);
+  cancelAnimationFrame(progressFrame);
+  cancelAnimationFrame(scrollFrame);
+  clearTimeout(revealTimer);
   clearTimeout(cleanup);
   confetti.replaceChildren();
   trigger.focus();
