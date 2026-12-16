@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8ece7">
+  <title>Para ti, mi amor</title>
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="petals" aria-hidden="true" id="petals"></div>
+  <main class="page-shell relative mx-auto">
+    <header class="topbar flex items-center justify-between">
+      <a class="brand inline-flex items-center" href="#inicio" aria-label="Para ti, mi amor, inicio">
+        <span class="brand-mark" aria-hidden="true">♥</span><span>Para ti, mi amor</span>
+      </a>
+      <span class="edition"><span class="edition-dot"></span> Una dedicatoria</span>
+    </header>
+    <section id="inicio" class="hero grid items-center">
+      <div class="hero-copy">
+        <div class="eyebrow flex items-center"><span class="line"></span> HECHO CON AMOR</div>
+        <h1>Mi lugar favorito<br>es <em>contigo.</em></h1>
+        <p class="intro">Una pequeña página para recordarte lo mucho que significas para mí.</p>
+        <button id="reveal-button" class="love-button inline-flex items-center justify-center" type="button">
+          <span aria-hidden="true">♥</span> <span>Descubre cuánto te quiero</span> <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="hint">Un pequeño secreto te espera <span aria-hidden="true">✧</span></p>
+      </div>
+      <figure class="photo-wrap" aria-label="Álbum de nuestros recuerdos" aria-roledescription="carrusel">
+        <span class="sparkle sparkle-one" aria-hidden="true">✧</span>
+        <span class="sparkle sparkle-two" aria-hidden="true">✦</span>
+        <div class="photo-frame">
+          <div class="photo-window"><img id="couple-photo" src="assets/fotos/recuerdo-1.jpeg" alt="Juntos, sonriendo en el auto"></div>
+          <figcaption><span id="photo-caption">Nuestra historia</span><div class="album-controls" aria-label="Controles del álbum">
+            <button id="photo-prev" type="button" aria-label="Foto anterior">‹</button>
+            <span id="photo-count" class="photo-count">1 / 7</span>
+            <button id="photo-next" type="button" aria-label="Foto siguiente">›</button>
+          </div></figcaption>
+        </div>
+        <span class="tape" aria-hidden="true"></span>
+        <button id="photo-play" class="photo-play" type="button" aria-label="Pausar carrusel">Ⅱ <span>Pausar</span></button>
+        <span id="photo-status" class="sr-only" aria-live="polite"></span>
+      </figure>
+    </section>
+    <footer class="footer flex items-center justify-between"><span>Un rincón para nosotros</span><span aria-hidden="true">✦ &nbsp; ♥ &nbsp; ✦</span><span>Con todo mi cariño</span></footer>
+  </main>
+  <dialog id="love-dialog" aria-label="Una dedicatoria para ti">
+    <div class="dialog-inner">
+      <button id="close-dialog" class="close-button" type="button" aria-label="Cerrar">×</button>
+      <div id="countdown" class="countdown" aria-live="polite">
+        <div class="count-heart" aria-hidden="true">♥</div>
+        <p>Preparando algo bonito…</p><strong id="count-number">3</strong>
+      </div>
+      <div id="message" class="message" hidden>
+        <div class="message-ornament" aria-hidden="true">✧ ♥ ✧</div>
+        <p class="message-kicker">PARA TI</p>
+        <h2 id="dialog-title">Te quiero muchísimo.</h2>
+        <p class="message-text">Te quiero en cada sonrisa, en cada abrazo y en cada momento que compartimos. Eres mi alegría, mi calma y mi lugar favorito. Hoy y siempre, te elegiría a ti.</p>
+        <button id="again" class="love-button" type="button">Volver a la página <span aria-hidden="true">♡</span></button>
+      </div>
+    </div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+  </dialog>
+</body>
+</html>
