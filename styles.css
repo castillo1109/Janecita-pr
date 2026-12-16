@@ -46,3 +46,8 @@ dialog.revealed{width:min(94vw,940px)}
 .scroll-toggle{display:block;margin:14px auto 18px;padding:7px 13px;border:1px solid #bb8a88;border-radius:20px;background:transparent;color:#805057;font-size:12px}
 .scroll-toggle:hover{background:#ecd3c7}
 @media(min-width:761px){.love-note{min-height:165px}.love-group{gap:16px;padding-left:16px}}
+
+.fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+dialog{overflow:visible}
+.dialog-inner{max-height:90vh;overflow-y:auto;border-radius:inherit}
+@media(prefers-reduced-motion:reduce){.fireworks{display:none}}

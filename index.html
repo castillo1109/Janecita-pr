@@ -7,11 +7,13 @@
   <title>Para ti, mi amor</title>
   <link rel="stylesheet" href="assets/tailwind.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="fireworks.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body class="min-h-screen antialiased">
   <div class="ambient" aria-hidden="true"></div>
   <div class="petals" aria-hidden="true" id="petals"></div>
+  <canvas id="page-fireworks" class="fireworks" aria-hidden="true"></canvas>
   <main class="page-shell relative mx-auto">
     <header class="topbar flex items-center justify-between">
       <a class="brand inline-flex items-center" href="#inicio" aria-label="Para ti, mi amor, inicio">
@@ -76,6 +78,7 @@
       </div>
     </div>
     <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <canvas id="dialog-fireworks" class="fireworks" aria-hidden="true"></canvas>
   </dialog>
 </body>
 </html>

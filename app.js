@@ -175,6 +175,7 @@ trigger.addEventListener('click', () => {
   countdown.hidden = false;
   setHeartProgress(1);
   dialog.showModal();
+  window.fireworks.launch('click');
   let start;
   function fillHeart(time) {
     if (start === undefined) start = time;
@@ -195,6 +196,7 @@ trigger.addEventListener('click', () => {
       cancelAnimationFrame(scrollFrame);
       scrollFrame = requestAnimationFrame(scrollNotes);
       document.querySelector('#again').focus();
+      window.fireworks.launch('finale');
       if (!motion.matches) celebrate();
     }, 250);
   }
@@ -208,6 +210,7 @@ dialog.addEventListener('close', () => {
   cancelAnimationFrame(scrollFrame);
   clearTimeout(revealTimer);
   clearTimeout(cleanup);
+  window.fireworks.stop();
   confetti.replaceChildren();
   trigger.focus();
 });
